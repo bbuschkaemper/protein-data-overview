@@ -1,0 +1,56 @@
+% Standalone build of the provenance graph:
+%   dot2tex -ftikz --figonly --styleonly --nominsize --tikzedgelabels -traw \
+%       -o datasets-graph-body.tex datasets-graph.dot
+%   pdflatex datasets-graph.tex
+% dot2tex ends its \definecolor lines with a semicolon that has to be removed;
+% the committed datasets-graph-body.tex already has that done.
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,matrix}
+
+% Type fills are Paul Tol's pale scheme: distinct hues that stay separable
+% under colour-vision deficiency and keep black text readable.
+\definecolor{cMicrobial}{HTML}{BBCCEE}
+\definecolor{cEukaryotic}{HTML}{CCDDAA}
+\definecolor{cViral}{HTML}{FFCCCC}
+
+\tikzset{
+  dbbox/.style={
+    draw=black!65,
+    semithick,
+    rounded corners=3pt,
+    align=center,
+    inner sep=4pt,
+    font=\footnotesize\sffamily,
+    fill=white,
+  },
+  mix/.style={dbbox},
+  mic/.style={dbbox, fill=cMicrobial},
+  euk/.style={dbbox, fill=cEukaryotic},
+  vir/.style={dbbox, fill=cViral},
+  agg/.style={mix, font=\small\sffamily\bfseries},
+  arr/.style={-Stealth, semithick, draw=black!60},
+  subarr/.style={-Stealth, semithick, dashed, draw=black!50},
+}
+
+\begin{document}
+\begin{tabular}{@{}c@{}}
+  \input{datasets-graph-body} \\[1.5ex]
+  \begin{tikzpicture}[baseline]
+    \matrix [
+      matrix of nodes,
+      column sep=3mm,
+      row sep=1mm,
+      nodes={anchor=west, font=\scriptsize\sffamily},
+    ] {
+      \node[dbbox, minimum width=6mm]{}; & Mixed  &
+      \node[mic, minimum width=6mm]{};   & Microbial &
+      \node[euk, minimum width=6mm]{};   & Eukaryotic &
+      \node[vir, minimum width=6mm]{};   & Viral \\
+    };
+  \end{tikzpicture}
+\end{tabular}
+\end{document}

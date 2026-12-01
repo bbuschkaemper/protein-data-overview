@@ -1,0 +1,67 @@
+
+\begin{tikzpicture}[>=latex,line join=bevel,]
+%%
+\begin{scope}
+  \pgfsetstrokecolor{black}
+  \definecolor{strokecol}{rgb}{1.0,1.0,1.0}
+  \pgfsetstrokecolor{strokecol}
+  \definecolor{fillcol}{rgb}{1.0,1.0,1.0}
+  \pgfsetfillcolor{fillcol}
+  \filldraw (0.0bp,0.0bp) -- (0.0bp,414.0bp) -- (516.0bp,414.0bp) -- (516.0bp,0.0bp) -- cycle;
+\end{scope}
+  \node (smag) at (368.5bp,139.0bp) [mix] {SMAG};
+  \node (spire) at (368.5bp,275.0bp) [mic] {SPIRE};
+  \node (logan_h) at (368.5bp,307.0bp) [mix] {Logan-H};
+  \node (logan_nh) at (368.5bp,339.0bp) [mix] {Logan-NH};
+  \node (marferret) at (368.5bp,371.0bp) [euk] {MarFERReT};
+  \node (eukzoo) at (368.5bp,403.0bp) [euk] {EukZoo};
+  \node (embl) at (25.0bp,382.0bp) [mix] {EMBL};
+  \node (uniparc) at (100.5bp,302.0bp) [mix] {UniParc};
+  \node (refseq) at (25.0bp,350.0bp) [mix] {RefSeq};
+  \node (ensembl) at (25.0bp,318.0bp) [mix] {Ensembl};
+  \node (uniprotkb) at (25.0bp,286.0bp) [mix] {UniProtKB};
+  \node (pdb) at (25.0bp,254.0bp) [mix] {PDB};
+  \node (mods) at (25.0bp,222.0bp) [euk] {MODs};
+  \node (imgm) at (171.5bp,202.0bp) [mic] {IMG/M};
+  \node (metaclust) at (260.5bp,186.0bp) [mix] {Metaclust};
+  \node (tara) at (171.5bp,170.0bp) [mix] {Tara};
+  \node (src) at (260.5bp,259.0bp) [mic] {SRC\\{\scriptsize 90\% id; 90\% cov}};
+  \node (bfd) at (368.5bp,240.0bp) [agg] {BFD\\{\scriptsize 30\% id; 90\% cov}};
+  \node (merc) at (260.5bp,221.0bp) [euk] {MERC\\{\scriptsize 90\% id; 90\% cov}};
+  \node (mgnify) at (368.5bp,171.0bp) [mic] {MGnify};
+  \node (cfdb) at (476.5bp,123.0bp) [agg] {CFDB\\{\scriptsize 30\% id; 90\% cov}};
+  \node (metaeuk) at (368.5bp,107.0bp) [euk] {MetaEuk};
+  \node (topaz) at (368.5bp,75.0bp) [euk] {TOPAZ};
+  \node (mgv) at (368.5bp,43.0bp) [vir] {MGV};
+  \node (gpd) at (368.5bp,11.0bp) [vir] {GPD};
+  \node (trembl) at (171.5bp,333.0bp) [mix] {TrEMBL};
+  \node (uniref) at (260.5bp,302.0bp) [mix] {UniRef\\{\scriptsize 100/90/50\% id}\\{\scriptsize full/80\% cov}};
+  \node (swissprot) at (260.5bp,364.0bp) [mix] {Swiss-Prot};
+  \draw [->,arr] (embl) ..controls (44.479bp,370.67bp) and (47.436bp,368.39bp)  .. (50.0bp,366.0bp) .. controls (64.193bp,352.77bp) and (77.481bp,335.19bp)  .. (uniparc);
+  \draw [->,arr] (refseq) ..controls (52.231bp,332.87bp) and (63.746bp,325.35bp)  .. (uniparc);
+  \draw [->,arr] (ensembl) ..controls (54.644bp,311.76bp) and (61.99bp,310.17bp)  .. (uniparc);
+  \draw [->,arr] (uniprotkb) ..controls (55.967bp,292.52bp) and (62.365bp,293.92bp)  .. (uniparc);
+  \draw [->,arr] (pdb) ..controls (48.814bp,268.9bp) and (62.273bp,277.69bp)  .. (uniparc);
+  \draw [->,arr] (mods) ..controls (45.81bp,234.38bp) and (48.022bp,236.16bp)  .. (50.0bp,238.0bp) .. controls (64.193bp,251.23bp) and (77.481bp,268.81bp)  .. (uniparc);
+  \draw [->,arr] (imgm) ..controls (201.59bp,196.65bp) and (213.04bp,194.54bp)  .. (metaclust);
+  \draw [->,arr] (tara) ..controls (196.22bp,174.36bp) and (210.55bp,177.0bp)  .. (metaclust);
+  \draw [->,arr] (src) ..controls (306.06bp,251.01bp) and (312.32bp,249.89bp)  .. (bfd);
+  \draw [->,arr] (merc) ..controls (306.06bp,228.99bp) and (312.32bp,230.11bp)  .. (bfd);
+  \draw [->,arr] (mgnify) ..controls (395.23bp,160.53bp) and (401.91bp,157.7bp)  .. (408.0bp,155.0bp) .. controls (417.6bp,150.73bp) and (427.88bp,145.96bp)  .. (cfdb);
+  \draw [->,arr] (smag) ..controls (397.89bp,134.72bp) and (412.47bp,132.51bp)  .. (cfdb);
+  \draw [->,arr] (metaeuk) ..controls (402.59bp,111.99bp) and (414.83bp,113.84bp)  .. (cfdb);
+  \draw [->,arr] (topaz) ..controls (394.06bp,84.975bp) and (401.39bp,88.06bp)  .. (408.0bp,91.0bp) .. controls (417.6bp,95.267bp) and (427.88bp,100.04bp)  .. (cfdb);
+  \draw [->,arr] (mgv) ..controls (392.1bp,50.582bp) and (400.84bp,54.346bp)  .. (408.0bp,59.0bp) .. controls (426.22bp,70.844bp) and (443.94bp,87.923bp)  .. (cfdb);
+  \draw [->,arr] (gpd) ..controls (391.45bp,17.329bp) and (400.89bp,21.294bp)  .. (408.0bp,27.0bp) .. controls (432.81bp,46.896bp) and (452.46bp,78.221bp)  .. (cfdb);
+  \draw [->,subarr] (uniparc) ..controls (128.39bp,314.08bp) and (135.29bp,317.18bp)  .. (trembl);
+  \draw [->,arr] (uniparc) ..controls (145.2bp,302.0bp) and (183.22bp,302.0bp)  .. (uniref);
+  \draw [->,arr] (uniparc) ..controls (132.52bp,270.83bp) and (177.06bp,228.66bp)  .. (221.0bp,202.0bp) .. controls (222.11bp,201.32bp) and (223.26bp,200.66bp)  .. (metaclust);
+  \draw [->,subarr] (trembl) ..controls (201.64bp,343.38bp) and (213.9bp,347.75bp)  .. (swissprot);
+  \draw [->,arr] (trembl) ..controls (198.5bp,323.74bp) and (206.31bp,320.95bp)  .. (uniref);
+  \draw [->,arr] (trembl) ..controls (218.63bp,343.13bp) and (267.62bp,348.56bp)  .. (300.0bp,326.0bp) .. controls (324.13bp,309.19bp) and (309.97bp,287.13bp)  .. (bfd);
+  \draw [->,arr] (swissprot) ..controls (291.36bp,352.67bp) and (296.27bp,349.26bp)  .. (300.0bp,345.0bp) .. controls (324.49bp,317.01bp) and (305.9bp,293.34bp)  .. (bfd);
+  \draw [->,arr] (metaclust) ..controls (291.63bp,198.08bp) and (295.97bp,200.03bp)  .. (300.0bp,202.0bp) .. controls (311.71bp,207.71bp) and (324.23bp,214.53bp)  .. (bfd);
+  \draw [->,arr] (metaclust) ..controls (317.32bp,197.42bp) and (368.19bp,202.87bp)  .. (408.0bp,187.0bp) .. controls (428.94bp,178.65bp) and (447.12bp,160.38bp)  .. (cfdb);
+  \draw [->,arr] (bfd) ..controls (393.73bp,219.82bp) and (401.45bp,212.82bp)  .. (408.0bp,206.0bp) .. controls (426.62bp,186.61bp) and (445.77bp,162.6bp)  .. (cfdb);
+%
+\end{tikzpicture}

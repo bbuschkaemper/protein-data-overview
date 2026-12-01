@@ -1,0 +1,94 @@
+/*
+ * Provenance graph of the major public protein sequence databases.
+ *
+ * Laid out by Graphviz `dot` and converted to a TikZ picture by dot2tex.
+ * `label` only sizes each box for Graphviz; `texlbl` is what LaTeX typesets.
+ * Node and edge styles are defined in datasets-graph.tex.
+ */
+digraph provenance {
+  rankdir = LR;
+  splines = spline;
+  ranksep = 0.40;
+  nodesep = 0.14;
+
+  node [
+    shape = box,
+    fontname = "Helvetica",
+    fontsize = 9,
+    margin = "0.07,0.05",
+    height = 0.30,
+    width = 0.32,
+    style = "mix",
+  ];
+  edge [style = "arr"];
+
+  /* Source collections. */
+  embl [label = "EMBL"];
+  refseq [label = "RefSeq"];
+  ensembl [label = "Ensembl"];
+  uniprotkb [label = "UniProtKB"];
+  pdb [label = "PDB"];
+  mods [label = "MODs", style = "euk"];
+  imgm [label = "IMG/M", style = "mic"];
+  tara [label = "Tara"];
+  src [label = "SRC\n90% id; 90% cov", texlbl = "SRC\\{\scriptsize 90\% id; 90\% cov}", style = "mic"];
+  merc [label = "MERC\n90% id; 90% cov", texlbl = "MERC\\{\scriptsize 90\% id; 90\% cov}", style = "euk"];
+  mgnify [label = "MGnify", style = "mic"];
+  smag [label = "SMAG"];
+  metaeuk [label = "MetaEuk", style = "euk"];
+  topaz [label = "TOPAZ", style = "euk"];
+  mgv [label = "MGV", style = "vir"];
+  gpd [label = "GPD", style = "vir"];
+
+  /* Collections that no aggregate below draws on. They share a column with
+   * the other environmental sources. */
+  {
+    rank = same;
+    smag;
+    spire [label = "SPIRE", style = "mic"];
+    logan_h [label = "Logan-H"];
+    logan_nh [label = "Logan-NH"];
+    marferret [label = "MarFERReT", style = "euk"];
+    eukzoo [label = "EukZoo", style = "euk"];
+  }
+
+  /* Derived resources. */
+  uniparc [label = "UniParc"];
+  trembl [label = "TrEMBL"];
+  swissprot [label = "Swiss-Prot"];
+  uniref [label = "UniRef\n100/90/50% id\nfull/80% cov", texlbl = "UniRef\\{\scriptsize 100/90/50\% id}\\{\scriptsize full/80\% cov}"];
+  metaclust [label = "Metaclust"];
+  bfd [label = "BFD\n30% id; 90% cov", texlbl = "BFD\\{\scriptsize 30\% id; 90\% cov}", style = "agg"];
+  cfdb [label = "CFDB\n30% id; 90% cov", texlbl = "CFDB\\{\scriptsize 30\% id; 90\% cov}", style = "agg"];
+
+  embl -> uniparc;
+  refseq -> uniparc;
+  ensembl -> uniparc;
+  uniprotkb -> uniparc;
+  pdb -> uniparc;
+  mods -> uniparc;
+
+  uniparc -> trembl [style = "subarr"];
+  trembl -> swissprot [style = "subarr"];
+  uniparc -> uniref;
+  trembl -> uniref;
+
+  imgm -> metaclust;
+  tara -> metaclust;
+  uniparc -> metaclust;
+
+  trembl -> bfd;
+  swissprot -> bfd;
+  metaclust -> bfd;
+  src -> bfd;
+  merc -> bfd;
+
+  bfd -> cfdb;
+  metaclust -> cfdb;
+  mgnify -> cfdb;
+  smag -> cfdb;
+  metaeuk -> cfdb;
+  topaz -> cfdb;
+  mgv -> cfdb;
+  gpd -> cfdb;
+}
